@@ -1,0 +1,53 @@
+# Semgrep Scan (AFTER corrections)
+Date: 2026-11-26T11:43:26+00:00
+Semgrep: 1.187.0
+Command: semgrep scan --config auto --exclude node_modules .
+
+               
+               
+┌─────────────┐
+│ Scan Status │
+└─────────────┘
+  Scanning 37 files with 1074 Code rules:
+                                                                                                                        
+  Language      Rules   Files          Origin      Rules                                                                
+ ─────────────────────────────        ───────────────────                                                               
+  <multilang>      60      37          Community    1074                                                                
+  js              153      20                                                                                           
+  json              4       2                                                                                           
+  html              1       2                                                                                           
+  yaml             35       1                                                                                           
+                                                                                                                        
+                
+                
+┌──────────────┐
+│ Scan Summary │
+└──────────────┘
+✅ Scan completed successfully.
+ • Findings: 1 (1 blocking)
+ • Rules run: 251
+ • Targets scanned: 37
+ • Parsed lines: ~100.0%
+ • Scan skipped: 
+   ◦ Matching --exclude patterns: 1
+   ◦ Files matching .semgrepignore patterns: 4
+ • For a detailed list of skipped files and lines, run semgrep with the --verbose flag
+Ran 251 rules on 37 files: 1 finding.
+                  
+                  
+┌────────────────┐
+│ 1 Code Finding │
+└────────────────┘
+                     
+    server/src/app.js
+     ❱ javascript.express.security.audit.express-check-csurf-middleware-usage.express-check-csurf-middleware-usage
+          ❰❰ Blocking ❱❱
+          A CSRF middleware was not detected in your express application. Ensure you are either using one such
+          as `csurf` or `csrf` (see rule references) and/or you are properly doing CSRF validation in your    
+          routes with a token or cookies.                                                                     
+          Details: https://sg.run/BxzR                                                                        
+                                                                                                              
+           15┆ const app = express();
+
+
+Exit Code: 0

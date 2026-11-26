@@ -1,0 +1,63 @@
+# Semgrep Scan (BEFORE corrections)
+Date: 2026-11-26T11:31:37+00:00
+Semgrep: 1.187.0
+Command: semgrep scan --config auto --exclude node_modules .
+
+               
+               
+┌─────────────┐
+│ Scan Status │
+└─────────────┘
+  Scanning 20 files with 1074 Code rules:
+                                                                                                                        
+  Language      Rules   Files          Origin      Rules                                                                
+ ─────────────────────────────        ───────────────────                                                               
+  <multilang>      60      20          Community    1074                                                                
+  js              153       6                                                                                           
+  json              4       2                                                                                           
+  html              1       2                                                                                           
+                                                                                                                        
+                
+                
+┌──────────────┐
+│ Scan Summary │
+└──────────────┘
+✅ Scan completed successfully.
+ • Findings: 2 (2 blocking)
+ • Rules run: 217
+ • Targets scanned: 20
+ • Parsed lines: ~99.9%
+ • Scan skipped: 
+   ◦ Matching --exclude patterns: 1
+   ◦ Files matching .semgrepignore patterns: 1
+ • For a detailed list of skipped files and lines, run semgrep with the --verbose flag
+Ran 217 rules on 20 files: 2 findings.
+                   
+                   
+┌─────────────────┐
+│ 2 Code Findings │
+└─────────────────┘
+                       
+    server/src/index.js
+     ❱ javascript.express.security.audit.express-check-csurf-middleware-usage.express-check-csurf-middleware-usage
+          ❰❰ Blocking ❱❱
+          A CSRF middleware was not detected in your express application. Ensure you are either using one such
+          as `csurf` or `csrf` (see rule references) and/or you are properly doing CSRF validation in your    
+          routes with a token or cookies.                                                                     
+          Details: https://sg.run/BxzR                                                                        
+                                                                                                              
+            5┆ const app=express();
+                            
+    server/src/routes/api.js
+    ❯❱ javascript.jsonwebtoken.security.audit.jwt-exposed-data.jwt-exposed-data
+          ❰❰ Blocking ❱❱
+          The object is passed strictly to jsonwebtoken.sign(...) Make sure that sensitive information is not
+          exposed through JWT token payload.                                                                 
+          Details: https://sg.run/5Qkj                                                                       
+                                                                                                             
+           18┆ function setSession(res,user){const token=jwt.sign(user,process.env.JWT_SECRET,{expiresIn:'
+               8h',issuer:'talenthub'});res.cookie('th_session',token,{httpOnly:true,secure:process.env.CO
+               OKIE_SECURE==='true',sameSite:'strict',maxAge:8*60*60*1000,path:'/'});}                    
+
+
+Exit Code: 0

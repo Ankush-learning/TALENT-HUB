@@ -1,0 +1,23 @@
+# Automated Regression Tests (Lab 7 Part C3)
+Date: 2026-11-26 17:14:01 +05:30
+Node: v24.15.0
+Command: npm run test:regression
+Exit Code: 0
+
+
+> talenthub-fullstack@1.1.0 test:regression
+> node --test server/test/regression.test.js
+
+✔ Health check and public discovery endpoints (jobs, internships, companies, events) (542.598ms)
+✔ Student registration, weak password rejection, login, profile update, and logout (271.446ms)
+✔ Student jobs workflow: apply, duplicate rejected, save/remove, withdraw, events, messages (38.3259ms)
+✔ Recruiter workflow: publish job, close/reopen, advance candidate, notifications, and admin security reviews (48.6113ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1074.8635
+

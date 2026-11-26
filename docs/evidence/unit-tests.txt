@@ -1,0 +1,26 @@
+# Automated Unit Tests
+Date: 2026-11-26 17:14:01 +05:30
+Node: v24.15.0
+Command: npm run test:unit
+Exit Code: 0
+
+
+> talenthub-fullstack@1.1.0 test:unit
+> node --test server/test/auth-middleware.test.js
+
+✔ allowRoles permits an explicitly allowed role (0.6739ms)
+✔ allowRoles rejects a role outside the allow-list with 403 (0.1288ms)
+✔ allowRoles rejects missing req.user with 403 (0.0767ms)
+✔ signSessionToken uses HS256 and omits PII fields from JWT payload (2.3048ms)
+✔ parsePositiveInt accepts strict positive integers and rejects invalid strings (0.4212ms)
+✔ escapeLike escapes SQL LIKE wildcards and backslashes (0.1232ms)
+✔ parseSkills parses arrays, JSON strings, and CSV strings safely (0.6062ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 193.4028
+

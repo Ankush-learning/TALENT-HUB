@@ -1,0 +1,34 @@
+{
+  "name": "talenthub-fullstack",
+  "version": "1.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "TalentHub full-stack student recruitment platform with RBAC, object-level authorization, dual SQLite/MySQL storage, and Lab 7 security review workspace",
+  "scripts": {
+    "start": "node server/src/index.js",
+    "dev": "node --watch server/src/index.js",
+    "db:init": "node server/src/db-init.js",
+    "test": "node --test server/test/*.test.js",
+    "test:unit": "node --test server/test/auth-middleware.test.js",
+    "test:security": "node --test server/test/security.test.js",
+    "test:regression": "node --test server/test/regression.test.js",
+    "audit:deps": "npm audit",
+    "audit:licenses": "npx license-checker --summary"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "csrf-csrf": "^4.1.0",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "mysql2": "^3.12.0",
+    "zod": "^4.6.7"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}

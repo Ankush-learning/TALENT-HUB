@@ -1,0 +1,29 @@
+# Automated Security Verification Tests (Lab 7 Part C1)
+Date: 2026-11-26 17:14:01 +05:30
+Node: v24.15.0
+Command: npm run test:security
+Exit Code: 0
+
+
+> talenthub-fullstack@1.1.0 test:security
+> node --test server/test/security.test.js
+
+✔ V1(a) RBAC: public registration ignores injected role and always assigns student (808.9821ms)
+✔ V1(a) RBAC: student is denied recruiter and admin endpoints (403) (19.1459ms)
+✔ V1(a) RBAC: recruiter is denied admin security reviews and student-only apply (403) (10.2294ms)
+✔ V1(b) IDOR: student cannot read or withdraw another student application (19.0927ms)
+✔ V1(b) IDOR: recruiter A cannot view, update, or close recruiter B jobs/applicants; admin can (37.7115ms)
+✔ V1(b) & V3: eligibility endpoint uses session user only and returns minimized data (7.9435ms)
+✔ V3 Sensitive Data Exposure: JWT omits PII and API responses never leak password_hash (19.1389ms)
+✔ V4 Predictable Identifiers: invalid non-numeric route IDs are rejected with 400 (10.4287ms)
+✔ V5 SQL Injection: malicious search payloads and LIKE wildcards are treated literally (5.2158ms)
+✔ CSRF, Origin, Sec-Fetch-Site, JWT tampering, and security headers are enforced (10.5767ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1119.0878
+

@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TalentHub — Shreya | Security Review</title>
+<style>
+:root{
+ --purple:#6547e9;--purple2:#8469f4;--coral:#f87968;--ink:#171423;--muted:#777181;
+ --bg:#fbf9f6;--white:#fff;--line:#e8e3dc;--lav:#f0ecff;--pink:#fff0ed;
+ --green:#2e9c6d;--yellow:#f0aa35;--navy:#211b31
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,Segoe UI,Arial,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+button:disabled{opacity:.5;cursor:not-allowed}
+.appbar{height:78px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 4.5%;gap:25px;position:sticky;top:0;z-index:50}
+.logo{font-size:27px;font-weight:950;letter-spacing:-1.4px;white-space:nowrap}.logo span{color:var(--coral)}
+.tabs{display:flex;align-items:center;gap:3px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#c9c0df transparent}.tabs::-webkit-scrollbar{display:none}
+.tab{border:0;background:transparent;color:#777181;padding:11px 10px;border-radius:8px;font-size:10px;white-space:nowrap}
+.tab:hover{background:#f5f1fb;color:var(--purple)}.tab.active{background:var(--lav);color:var(--purple);font-weight:800}
+.right{display:flex;align-items:center;gap:8px;white-space:nowrap;flex:none}.bell{border:0;background:#fff;padding:9px;font-size:15px;position:relative}.count{position:absolute;right:2px;top:0;background:var(--coral);color:#fff;border-radius:20px;font-size:7px;padding:2px 4px}
+.profile-menu{position:relative}.profile-btn{border:0;background:var(--purple);color:#fff;border-radius:10px;padding:11px 14px;font-size:10px}.dropdown{display:none;position:absolute;right:0;top:47px;background:#fff;border:1px solid var(--line);box-shadow:0 20px 50px #2b203020;border-radius:12px;padding:7px;width:180px;z-index:80}.dropdown.open{display:block}.dropdown button{width:100%;text-align:left;border:0;background:#fff;padding:10px;border-radius:7px;font-size:9px}.dropdown button:hover{background:var(--lav);color:var(--purple)}
+.page{display:none;min-height:calc(100vh - 78px)}.page.active{display:block}
+.container{max-width:1280px;margin:auto;padding:42px 5%}
+.hero{background:linear-gradient(115deg,#fffaf7,#f1edff);padding:78px 6%;display:grid;grid-template-columns:1.15fr .85fr;gap:70px;align-items:center}.eyebrow{color:var(--coral);font-size:9px;font-weight:900;letter-spacing:3px;text-transform:uppercase}.hero h1{font-size:62px;line-height:1;letter-spacing:-3px;margin:13px 0}.hero h1 span{color:var(--purple)}.hero p{font-size:13px;line-height:1.8;color:var(--muted);max-width:620px}.actions{display:flex;gap:9px;margin-top:23px}
+.primary{border:0;background:var(--purple);color:#fff;border-radius:8px;padding:11px 16px;font-size:9px}.secondary{border:1px solid #dcd5f3;background:#fff;color:var(--purple);border-radius:8px;padding:11px 16px;font-size:9px}
+.hero-card{background:#fff;border:1px solid var(--line);border-radius:23px;padding:17px;box-shadow:0 30px 70px #513e7820}.searchbox{background:#f6f3f9;padding:13px;border-radius:9px;font-size:9px;color:#928b9a}.match{border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:10px}.match b{font-size:11px}.match small{display:block;color:var(--muted);font-size:8px;margin:4px 0 8px}.pill{display:inline-block;background:var(--lav);color:#5e45d2;border-radius:5px;padding:5px 7px;font-size:7px;margin:2px}.pill.coral{background:var(--pink);color:#cc5a4a}.section-title{display:flex;justify-content:space-between;align-items:end;margin-bottom:20px}.section-title h2{font-size:27px;margin:0;letter-spacing:-.8px}.section-title p{font-size:9px;color:var(--muted);margin:5px 0}
+.company-grid,.job-grid,.card-grid,.event-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.company,.card,.job,.event,.message,.application{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}.company-logo{width:43px;height:43px;background:var(--lav);color:var(--purple);display:grid;place-items:center;border-radius:11px;font-weight:900;margin-bottom:13px}.company h3,.job h3,.event h3{font-size:12px;margin:0}.company p,.job p,.event p,.application p,.message p{font-size:9px;color:var(--muted);line-height:1.7}.stats{background:var(--navy);color:#fff;display:grid;grid-template-columns:repeat(4,1fr);padding:34px 6%;text-align:center}.stats b{font-size:26px}.stats span{display:block;color:#bcb4c7;font-size:8px;margin-top:5px}
+.page-head{background:#f1edff;padding:45px 5%}.page-head h1{font-size:35px;margin:0}.page-head p{font-size:10px;color:var(--muted)}
+.toolbar{display:flex;gap:8px;margin-bottom:17px}.input{flex:1;padding:11px;border:1px solid var(--line);border-radius:8px;outline:none;background:#fff;font-size:9px}.select{padding:11px;border:1px solid var(--line);border-radius:8px;background:#fff;font-size:9px}
+.job{transition:.2s}.job:hover{transform:translateY(-2px);border-color:#c7bdf1}.job-top{display:flex;justify-content:space-between;gap:15px}.salary{font-size:9px;font-weight:800;color:var(--purple);white-space:nowrap}.job-actions{display:flex;gap:6px;margin-top:10px}.tiny{border:0;background:var(--purple);color:#fff;padding:7px 10px;border-radius:6px;font-size:8px}.tiny.alt{background:#f3f0f8;color:#5d5566}.tiny.danger{background:#fff0ed;color:#c95547}
+.filterbar{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:18px}.filter{border:1px solid var(--line);background:#fff;border-radius:20px;padding:7px 10px;font-size:8px}.filter.active{background:var(--purple);color:#fff;border-color:var(--purple)}
+.detail-wrap{background:#f7f4fb;padding:42px 5%;min-height:calc(100vh - 78px)}.detail-card{max-width:950px;margin:auto;background:#fff;border:1px solid var(--line);border-radius:17px;padding:25px}.back{border:0;background:none;color:var(--purple);font-size:9px;padding:0;margin-bottom:18px}.detail-head{display:flex;justify-content:space-between;gap:20px}.detail-head h1{font-size:30px;margin:0}.detail-head p{font-size:10px;color:var(--muted)}.detail-card h3{font-size:12px;margin-top:28px}.detail-card p,.detail-card li{font-size:9px;line-height:1.9;color:#6e6875}.timeline{display:flex;justify-content:space-between;margin-top:20px}.step{text-align:center;font-size:8px;color:var(--muted)}.dot{width:20px;height:20px;background:var(--purple);border-radius:50%;margin:0 auto 6px}
+.profile-grid{display:grid;grid-template-columns:1.45fr .8fr;gap:15px}.profile-card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:22px}.profile-top{display:flex;gap:15px;align-items:center}.avatar{width:75px;height:75px;border-radius:20px;background:linear-gradient(135deg,var(--purple),var(--coral));color:#fff;display:grid;place-items:center;font-weight:900;font-size:22px}.profile-card h3{font-size:12px;margin-top:24px}.skill{display:inline-block;background:var(--lav);color:#5e45d2;padding:7px 9px;border-radius:6px;font-size:8px;margin:3px}.meter{height:8px;background:#ece9ef;border-radius:10px;overflow:hidden}.meter i{display:block;width:84%;height:100%;background:linear-gradient(90deg,var(--purple),var(--coral))}
+.app-columns{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.column{background:#f5f2f8;border-radius:13px;padding:12px}.column h3{font-size:10px;margin:4px 5px 10px}.application{margin-bottom:8px}.application h4{font-size:10px;margin:0}.application small{font-size:7px;color:var(--muted)}.status{display:inline-block;font-size:7px;padding:5px 7px;border-radius:20px;background:var(--lav);color:#6046d2;margin-top:6px}.status.green{background:#e3f5ec;color:#277e5a}.status.yellow{background:#fff3d5;color:#9a741c}.status.red{background:#ffe9e5;color:#b95143}
+.form{background:#fff;border:1px solid var(--line);border-radius:15px;padding:22px;max-width:850px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field label{display:block;font-size:8px;color:var(--muted);margin-bottom:5px}.field input,.field select,.field textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;outline:none;font-size:9px}.field textarea{height:100px}.full{grid-column:1/-1}
+.message-list{max-width:850px}.message{display:flex;gap:13px;margin-bottom:9px}.msg-avatar{width:36px;height:36px;border-radius:10px;background:var(--lav);display:grid;place-items:center;color:var(--purple);font-weight:900;font-size:9px;flex:none}.message b{font-size:10px}.message .time{float:right;font-size:7px;color:#aaa}
+.notice{background:#fff;border:1px solid var(--line);border-left:3px solid var(--coral);border-radius:10px;padding:13px;margin:8px 0;font-size:9px}.notice b{font-size:10px}.notice p{color:var(--muted);margin:5px 0}
+.settings{max-width:800px}.setting-row{background:#fff;border:1px solid var(--line);padding:17px;border-radius:10px;margin:8px 0;font-size:9px}.setting-row input{float:right}
+.empty{background:#fff;border:1px dashed #d9d2df;padding:45px;text-align:center;border-radius:13px;color:var(--muted);font-size:10px}
+.footer{background:#17131f;color:#fff;padding:30px 6%;display:flex;justify-content:space-between;font-size:8px}.footer span{color:#948c9f}
+.modal{display:none;position:fixed;inset:0;background:#17121db8;z-index:100;align-items:center;justify-content:center;padding:20px}.modal.open{display:flex}.modal-box{background:#fff;border-radius:17px;padding:25px;width:min(600px,95vw);max-height:90vh;overflow:auto}.close{float:right;border:0;background:#f3eff7;border-radius:7px;padding:6px}.toast{position:fixed;right:25px;bottom:25px;background:var(--navy);color:#fff;padding:12px 17px;border-radius:9px;font-size:9px;display:none;z-index:200}.toast.show{display:block}
+@media(max-width:1050px){.tabs{order:3;width:100%;flex-basis:100%}.appbar{height:auto;min-height:78px;flex-wrap:wrap;padding:12px 3%}.hero{grid-template-columns:1fr}.company-grid,.job-grid,.card-grid,.event-grid{grid-template-columns:1fr 1fr}.profile-grid{grid-template-columns:1fr}.app-columns{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr;gap:20px}}
+@media(max-width:600px){.hero h1{font-size:42px}.company-grid,.job-grid,.card-grid,.event-grid{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.full{grid-column:auto}.detail-head{flex-direction:column}.right .bell{display:none}.logo{font-size:22px}.footer{flex-direction:column;gap:10px}}
+
+/* ===== Accessibility / Presentation Font Boost ===== */
+body{font-size:16px}
+.logo{font-size:34px}
+.tab{font-size:14px;padding:12px 13px}
+.profile-btn{font-size:14px;padding:13px 17px}
+.bell{font-size:20px}
+.count{font-size:10px;padding:3px 6px}
+.dropdown{width:220px}
+.dropdown button{font-size:13px;padding:12px}
+
+.hero h1{font-size:68px}
+.eyebrow{font-size:12px}
+.hero p{font-size:17px}
+.primary,.secondary{font-size:14px;padding:13px 19px}
+.searchbox{font-size:13px}
+.match b{font-size:16px}
+.match small{font-size:12px}
+.pill{font-size:11px;padding:6px 9px}
+
+.section-title h2{font-size:32px}
+.section-title p{font-size:13px}
+.company h3,.job h3,.event h3{font-size:17px}
+.company p,.job p,.event p,.application p,.message p{font-size:13px}
+.company-logo{width:50px;height:50px}
+.stats b{font-size:32px}
+.stats span{font-size:12px}
+
+.page-head h1{font-size:42px}
+.page-head p{font-size:14px}
+.container{padding-top:46px;padding-bottom:46px}
+
+.toolbar .input,.toolbar .select{font-size:13px;padding:13px}
+.filter{font-size:12px;padding:9px 13px}
+.salary{font-size:13px}
+.tiny{font-size:12px;padding:9px 13px}
+
+.detail-head h1{font-size:36px}
+.detail-head p{font-size:14px}
+.detail-card h3{font-size:17px}
+.detail-card p,.detail-card li{font-size:13px}
+.back{font-size:13px}
+.step{font-size:11px}
+
+.profile-card h3{font-size:16px}
+.profile-card h2{font-size:27px}
+.skill{font-size:12px;padding:8px 11px}
+.profile-card p{font-size:13px!important}
+.application h4{font-size:14px}
+.application small{font-size:11px}
+.status{font-size:10px;padding:6px 9px}
+
+.form h3{font-size:17px!important}
+.form p{font-size:13px!important}
+.field label{font-size:12px}
+.field input,.field select,.field textarea{font-size:13px;padding:12px}
+.field textarea{height:120px}
+
+.message b{font-size:14px}
+.message .time{font-size:10px}
+.msg-avatar{width:42px;height:42px;font-size:12px}
+.notice{font-size:13px;padding:16px}
+.notice b{font-size:14px}
+.notice p{font-size:13px}
+
+.setting-row{font-size:13px;padding:19px}
+.empty{font-size:14px}
+
+.footer{font-size:11px}
+.footer span button{font-size:11px!important}
+
+.modal-box{padding:30px}
+.modal-box h2{font-size:24px!important}
+.modal-box p{font-size:13px!important}
+.toast{font-size:13px;padding:14px 19px}
+
+/* Recruiter-specific content */
+#recruiter .card small{font-size:13px}
+#recruiter .card h2{font-size:34px}
+#recruiter .card p{font-size:13px!important}
+#recruiterPanel h2{font-size:24px}
+#recruiterPanel p{font-size:13px}
+
+
+@media(max-width:600px){
+  .logo{font-size:28px}
+  .tab{font-size:13px}
+  .hero h1{font-size:46px}
+  .hero p{font-size:15px}
+  .page-head h1{font-size:34px}
+  .section-title h2{font-size:27px}
+  .company h3,.job h3,.event h3{font-size:16px}
+  .company p,.job p,.event p,.application p,.message p{font-size:13px}
+  .stats b{font-size:27px}
+  .stats span{font-size:11px}
+}
+
+
+/* ===== TalentHub Left Sidebar Layout ===== */
+body{padding-left:245px}
+.appbar{
+  position:fixed;
+  left:0;top:0;bottom:0;
+  width:245px;
+  height:100vh;
+  padding:28px 16px;
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  gap:22px;
+  border-right:1px solid var(--line);
+  border-bottom:0;
+  z-index:100;
+  overflow-y:auto;
+}
+.logo{
+  padding:0 12px 18px;
+  border-bottom:1px solid var(--line);
+  font-size:34px;
+}
+.tabs{
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  gap:5px;
+  width:100%;
+  overflow:visible;
+}
+.tab{
+  width:100%;
+  text-align:left;
+  padding:13px 15px;
+  border-radius:10px;
+  font-size:14px;
+}
+.tab:hover{background:#f5f1fb;color:var(--purple);transform:translateX(2px)}
+.tab.active{background:var(--lav);color:var(--purple);font-weight:850}
+.right{
+  margin-top:auto;
+  padding-top:18px;
+  border-top:1px solid var(--line);
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  gap:10px;
+}
+.bell{
+  text-align:left;
+  border-radius:9px;
+  background:#f7f4fb;
+  padding:12px 15px;
+}
+.profile-menu{width:100%}
+.profile-btn{width:100%;text-align:left}
+.dropdown{
+  position:static;
+  width:100%;
+  margin-top:7px;
+  box-shadow:none;
+}
+.page{min-height:100vh}
+.container{max-width:1280px}
+.hero{min-height:calc(100vh - 0px)}
+
+@media(max-width:1050px){
+  body{padding-left:0}
+  .appbar{
+    position:sticky;
+    left:auto;top:0;bottom:auto;
+    width:100%;
+    height:auto;
+    min-height:78px;
+    padding:12px 3%;
+    flex-direction:row;
+    align-items:center;
+    gap:14px;
+    border-right:0;
+    border-bottom:1px solid var(--line);
+    overflow:visible;
+  }
+  .logo{padding:0;border-bottom:0}
+  .tabs{
+    flex-direction:row;
+    overflow-x:auto;
+    flex:1;
+  }
+  .tab{width:auto;text-align:center}
+  .right{margin-top:0;padding-top:0;border-top:0;flex-direction:row;align-items:center}
+}
+
+@media(max-width:600px){
+  .appbar{flex-wrap:wrap}
+  .tabs{order:3;flex-basis:100%;width:100%}
+  .right{margin-left:auto}
+}
+
+
+/* Functional home search */
+.home-search{display:flex;gap:9px;align-items:center;background:#f6f3f9;padding:10px;border-radius:11px}
+.home-search-input{flex:1;border:0;outline:0;background:transparent;font:inherit;font-size:14px;color:var(--ink);min-width:0}
+.home-search-input::placeholder{color:#928b9a}
+.home-search .tiny{white-space:nowrap}
+@media(max-width:700px){.home-search-input{font-size:13px}}
+
+.security-table{width:100%;border-collapse:collapse;background:#fff;font-size:13px;min-width:760px}
+.security-table th,.security-table td{border:1px solid var(--line);padding:11px;text-align:left;vertical-align:top;line-height:1.55}
+.security-table th{background:#e9e4f6;color:#30264b;font-weight:800}
+.security-table tr:nth-child(even){background:#faf9fc}
+#security pre{overflow:auto}
+#security code{background:#f1edf8;padding:2px 5px;border-radius:4px}
+@media print{.appbar,.toast,.modal,#security button{display:none!important}#security{display:block!important}#security .container{padding:0}body{background:#fff}}
+
+</style>
+</head>
+<body>
+
+<header class="appbar">
+<div class="logo">Talent<span>Hub</span></div>
+<div style="font-size:10px;color:var(--muted);font-weight:800;letter-spacing:1.5px;padding:0 12px">WORKSPACE</div><nav class="tabs" id="tabs" aria-label="TalentHub navigation">
+<button type="button" class="tab active" data-page="home">Home</button>
+<button type="button" class="tab" data-page="jobs">Find Jobs</button>
+<button type="button" class="tab" data-page="internships">Internships</button>
+<button type="button" class="tab" data-page="companies">Companies</button>
+<button type="button" class="tab" data-page="applications">Applications</button>
+<button type="button" class="tab" data-page="saved">Saved Jobs</button>
+<button type="button" class="tab" data-page="career">Career Hub</button>
+<button type="button" class="tab" data-page="events">Events</button>
+<button type="button" class="tab" data-page="messages">Messages</button>
+<button type="button" class="tab" data-page="notifications">Notifications</button>
+<button type="button" class="tab" data-page="profile">Profile</button>
+<button type="button" class="tab" data-page="settings">Settings</button>
+<button type="button" class="tab" data-page="recruiter">Recruiter</button>
+<button type="button" class="tab" data-page="security">🛡 Security Review</button>
+</nav>
+<div class="right"><div style="font-size:10px;color:var(--muted);padding:0 5px">SIGNED IN AS</div>
+<button type="button" class="bell" onclick="showPage('notifications')">🔔<span class="count" id="notifCount">3</span></button>
+<div class="profile-menu"><button class="profile-btn" onclick="toggleMenu()">Shreya ▾</button>
+<div class="dropdown" id="profileMenu">
+<button onclick="showPage('profile');closeMenu()">👤 My Profile</button>
+<button onclick="showPage('applications');closeMenu()">📄 Applications</button>
+<button onclick="showPage('notifications');closeMenu()">🔔 Notifications</button>
+<button onclick="showPage('settings');closeMenu()">⚙ Settings</button>
+<button onclick="toast('Demo sign-out action completed');closeMenu()">↪ Sign out</button>
+</div></div>
+</div>
+</header>
+
+<main>
+<section id="home" class="page active">
+<div class="hero">
+<div><div class="eyebrow">Student talent platform</div><h1>Your next <span>opportunity</span> starts here.</h1><p>TalentHub helps students discover jobs, internships and campus drives while building a career profile recruiters can actually understand.</p><div class="actions"><button class="primary" onclick="showPage('jobs')">Explore Jobs →</button><button class="secondary" onclick="showPage('career')">Open Career Hub</button></div></div>
+<div class="hero-card"><div class="home-search"><input id="homeSearch" class="home-search-input" placeholder="⌕  Search jobs, skills, companies..." aria-label="Search jobs, skills, companies" onkeydown="if(event.key==='Enter')searchFromHome()"><button type="button" class="tiny" onclick="searchFromHome()">Search</button></div>
+<div class="match"><b>ML Engineer</b><small>Razorpay · Bengaluru · Hybrid</small><span class="pill">85% Match</span><span class="pill coral">₹12–16 LPA</span><div><span class="pill">Python</span><span class="pill">ML</span><span class="pill">SQL</span></div><button class="tiny" style="margin-top:8px" onclick="openJob(0)">View opportunity</button></div>
+<div class="match"><b>Product Intern</b><small>Atlassian · Remote India</small><span class="pill">82% Match</span><span class="pill coral">₹55K / month</span></div></div>
+</div>
+<div class="container"><div class="section-title"><div><h2>Popular right now</h2><p>Roles students are exploring this week.</p></div><button class="secondary" onclick="showPage('jobs')">See all jobs</button></div><div class="job-grid" id="homeJobs"></div></div>
+<div class="stats"><div><b>3,800+</b><span>Students</span></div><div><b>146</b><span>Hiring companies</span></div><div><b>2,140</b><span>Offers this season</span></div><div><b>91%</b><span>Profile satisfaction</span></div></div>
+<footer class="footer"><b>TalentHub</b><span><button style="background:none;border:0;color:#aaa;font-size:8px" onclick="showPage('messages')">Messages</button> · <button style="background:none;border:0;color:#aaa;font-size:8px" onclick="showPage('settings')">Settings</button> · Student-first career platform · 2026</span></footer>
+</section>
+
+<section id="jobs" class="page">
+<div class="page-head"><h1>Find Jobs</h1><p>Search roles that match your skills, branch and career goals.</p></div>
+<div class="container"><div class="toolbar"><input id="jobSearch" class="input" placeholder="Search role, company or skill..." oninput="renderJobs()"><select id="jobType" class="select" onchange="renderJobs()"><option value="all">All types</option><option value="full">Full-time</option><option value="intern">Internship</option></select><select id="jobSort" class="select" onchange="renderJobs()"><option value="match">Best match</option><option value="salary">Salary</option></select></div><div class="filterbar"><button class="filter active" onclick="setFilter(this,'all')">All</button><button class="filter" onclick="setFilter(this,'ai')">AI / ML</button><button class="filter" onclick="setFilter(this,'frontend')">Frontend</button><button class="filter" onclick="setFilter(this,'product')">Product</button><button class="filter" onclick="setFilter(this,'data')">Data</button></div><div id="jobsList" class="job-grid"></div></div>
+</section>
+
+<section id="jobdetail" class="page"><div class="detail-wrap"><div class="detail-card"><button class="back" onclick="showPage('jobs')">← Back to jobs</button><div class="detail-head"><div><h1 id="detailTitle"></h1><p id="detailMeta"></p></div><button class="primary" onclick="applyCurrent()">Apply now</button></div><div id="detailTags" style="margin-top:12px"></div><h3>About the role</h3><p id="detailDesc"></p><h3>Responsibilities</h3><ul><li>Build practical solutions with the engineering team.</li><li>Collaborate with product and design stakeholders.</li><li>Measure outcomes and improve the user experience.</li></ul><h3>Selection process</h3><div class="timeline"><div class="step"><div class="dot"></div>Application</div><div class="step"><div class="dot"></div>Screening</div><div class="step"><div class="dot"></div>Interview</div><div class="step"><div class="dot"></div>Offer</div></div></div></div></section>
+
+<section id="internships" class="page">
+<div class="page-head"><h1>Internships</h1><p>Short-term opportunities to gain real industry experience.</p></div>
+<div class="container"><div class="job-grid" id="internList"></div></div>
+</section>
+
+<section id="companies" class="page">
+<div class="page-head"><h1>Companies</h1><p>Explore employers and the roles they are opening for students.</p></div>
+<div class="container"><div class="company-grid" id="companyList"></div></div>
+</section>
+
+<section id="companydetail" class="page"><div class="detail-wrap"><div class="detail-card"><button class="back" onclick="showPage('companies')">← Back to companies</button><div class="detail-head"><div><h1 id="companyTitle"></h1><p id="companyMeta"></p></div><button class="primary" onclick="viewCompanyRoles()">View open roles</button></div><h3>About the company</h3><p id="companyDesc"></p><h3>Open opportunities</h3><div id="companyJobs" class="job-grid"></div></div></div></section>
+
+<section id="applications" class="page"><div class="container"><div class="section-title"><div><h2>My Applications</h2><p>Track every opportunity from application to offer.</p></div><button class="secondary" onclick="showPage('jobs')">Find another job</button></div><div class="app-columns"><div class="column"><h3>Applied</h3><div id="appliedCol"></div></div><div class="column"><h3>In progress</h3><div id="progressCol"></div></div><div class="column"><h3>Outcome</h3><div id="outcomeCol"></div></div></div></div></section>
+
+<section id="saved" class="page"><div class="container"><div class="section-title"><div><h2>Saved Jobs</h2><p>Your shortlist for later.</p></div><button class="secondary" onclick="showPage('jobs')">Discover more</button></div><div id="savedList" class="job-grid"></div></div></section>
+
+<section id="career" class="page"><div class="page-head"><h1>Career Hub</h1><p>Build a stronger profile and become recruiter-ready.</p></div><div class="container"><div class="card-grid"><div class="card"><small>Profile strength</small><h2>84%</h2><div class="meter"><i></i></div><p style="font-size:9px;color:var(--muted)">Add one more project to reach 90%.</p><button class="tiny" onclick="showPage('profile')">Improve profile</button></div><div class="card"><small>Resume score</small><h2>92/100</h2><p style="font-size:9px;color:var(--muted)">Excellent. Updated 2 days ago.</p><button class="tiny" onclick="openResume()">Preview resume</button></div><div class="card"><small>Interview readiness</small><h2>76%</h2><p style="font-size:9px;color:var(--muted)">Practice technical questions.</p><button class="tiny" onclick="startPractice()">Practice now</button></div></div><div style="margin-top:25px" class="card"><h3 style="font-size:12px">Recommended skills</h3><span class="skill">Cloud</span><span class="skill">System Design</span><span class="skill">Docker</span><span class="skill">Statistics</span></div></div></section>
+
+<section id="events" class="page">
+<div class="page-head">
+  <h1>Events & Workshops</h1>
+  <p>Connect, learn and prepare for recruitment season.</p>
+</div>
+<div class="container">
+  <div class="section-title">
+    <div><h2>Upcoming events</h2><p>Reserve your place with one click.</p></div>
+    <button type="button" class="secondary" onclick="showMyEvents()">My registered events</button>
+  </div>
+  <div class="event-grid" id="eventList"></div>
+</div>
+</section>
+
+<section id="messages" class="page"><div class="container"><div class="section-title"><div><h2>Messages</h2><p>Recruiter and TalentHub conversations.</p></div><button class="primary" onclick="openNewMessage()">+ New message</button></div><div class="message-list" id="messageList"></div></div></section>
+
+<section id="notifications" class="page"><div class="container"><div class="section-title"><div><h2>Notifications</h2><p>Important updates from your TalentHub activity.</p></div><button class="secondary" onclick="markRead()">Mark all read</button></div><div id="notificationList"></div></div></section>
+
+<section id="profile" class="page"><div class="container"><div class="section-title"><div><h2>Shreya's Profile</h2><p>Your public TalentHub career identity.</p></div><button class="primary" onclick="openEditProfile()">Edit profile</button></div><div class="profile-grid"><div class="profile-card"><div class="profile-top"><div class="avatar">SU</div><div><h2 id="profileName" style="font-size:20px;margin:0">Shreya Ullatti</h2><p id="profileDegree" style="font-size:9px;color:var(--muted)">B.Tech · Computer Science & AI</p><p style="font-size:9px;color:var(--muted)">Open to internships and graduate roles</p></div></div><h3>About</h3><p id="profileAbout" style="font-size:9px;line-height:1.8;color:var(--muted)">AI-focused computer science student interested in machine learning, intelligent applications and full-stack development.</p><h3>Skills</h3><span class="skill">Python</span><span class="skill">Machine Learning</span><span class="skill">FastAPI</span><span class="skill">React</span><span class="skill">SQL</span><span class="skill">Data Structures</span><h3>Projects</h3><div class="application"><h4>CareConnect-X</h4><small>AI-native healthcare ecosystem</small></div></div><div class="profile-card"><h3 style="margin-top:0">Profile strength</h3><h2>84%</h2><div class="meter"><i></i></div><p style="font-size:9px;color:var(--muted)">You're close to recruiter-ready.</p><button class="tiny" onclick="openEditProfile()">Edit details</button><h3>Resume</h3><div class="application"><h4>Shreya_Ullatti_Resume.pdf</h4><small>Updated 2 days ago · Score 92/100</small><br><button class="tiny" style="margin-top:7px" onclick="openResume()">Preview</button></div></div></div></div></section>
+
+
+<section id="recruiter" class="page">
+<div class="page-head">
+  <h1>Recruiter Workspace</h1>
+  <p>Manage campus hiring, candidates, interviews and recruitment drives.</p>
+</div>
+
+<div class="container">
+  <div class="card-grid">
+    <div class="card">
+      <small>Active roles</small><h2>18</h2>
+      <p style="font-size:9px;color:var(--muted)">4 roles closing this week.</p>
+      <button type="button" class="tiny" onclick="showRecruiterPanel('roles')">View roles</button>
+    </div>
+    <div class="card">
+      <small>Applicants</small><h2>148</h2>
+      <p style="font-size:9px;color:var(--muted)">64 candidates screened.</p>
+      <button type="button" class="tiny" onclick="showRecruiterPanel('candidates')">View candidates</button>
+    </div>
+    <div class="card">
+      <small>Interviews</small><h2>21</h2>
+      <p style="font-size:9px;color:var(--muted)">Next interview day: Friday.</p>
+      <button type="button" class="tiny" onclick="showRecruiterPanel('interviews')">Open calendar</button>
+    </div>
+  </div>
+
+  <div id="recruiterPanel" style="margin-top:20px"></div>
+
+  <div class="form" style="margin-top:18px">
+    <h3 style="font-size:12px">Create a campus hiring drive</h3>
+    <p style="font-size:9px;color:var(--muted)">Publish a new opportunity directly from the recruiter workspace.</p>
+    <div class="form-grid">
+      <div class="field"><label>Company *</label><input id="driveCompany" placeholder="Company name"></div>
+      <div class="field"><label>Role *</label><input id="driveRole" placeholder="Role title"></div>
+      <div class="field"><label>Package</label><input id="drivePackage" placeholder="₹12–16 LPA"></div>
+      <div class="field"><label>Location</label><input id="driveLocation" placeholder="Bengaluru"></div>
+      <div class="field full"><label>Role description</label><textarea id="driveDesc" placeholder="Describe the opportunity..."></textarea></div>
+    </div>
+    <button type="button" class="primary" style="margin-top:14px" onclick="publishDrive()">Publish recruitment drive</button>
+  </div>
+</div>
+</section>
+<section id="security" class="page">
+ <div class="page-head"><h1>Security Review</h1><p>Laboratory 7 · AI-Assisted Security Review · TalentHub</p></div>
+ <div class="container">
+  <div class="profile-card" style="margin-bottom:18px;border-left:5px solid var(--purple)">
+   <h2 style="margin-top:0">Security review workspace</h2>
+   <p style="font-size:14px;line-height:1.7;color:var(--muted)">This page records the security review process for the current TalentHub browser prototype. It is a frontend-only demonstration: there is no production server, database, authenticated session, or real recruiter/student authorization service. Therefore, server-side controls must be implemented and tested when a backend is connected. Do not report illustrative checks as production security certification.</p>
+   <div class="card-grid"><div class="card"><small>Review workflow</small><h3>Analysis → Validation → Correction</h3><p>Then verification, regression testing and final review.</p></div><div class="card"><small>Confirmed frontend correction</small><h3>DOM injection prevention</h3><p>Recruiter form values are HTML-escaped before display.</p></div><div class="card"><small>Backend review status</small><h3>Not applicable / pending</h3><p>RBAC, IDOR and SQL injection require backend/API validation.</p></div></div>
+  </div>
+  <div class="section-title"><div><h2>Part A — Security Analysis & Review</h2><p>Automated analysis, AI-assisted review and human validation.</p></div><span class="status yellow">Frontend prototype scope</span></div>
+  <div class="profile-card" style="margin-bottom:15px">
+   <h3 style="margin-top:0">A1. Automated security analysis</h3>
+   <p>Run these commands from the project repository when a Node.js backend/package is present. This standalone HTML file has no package.json, so npm audit and Semgrep results must be generated from the actual repository, not inferred here.</p>
+   <pre style="white-space:pre-wrap;background:#211b31;color:#fff;padding:15px;border-radius:10px;font-size:13px">semgrep scan --config auto .\nnpm audit</pre>
+   <button class="tiny" onclick="securityChecklist('automated')">Mark commands reviewed</button><span id="secAutomatedStatus" class="status yellow">Not run in this browser demo</span>
+   <h3>A2. AI-assisted security review findings</h3>
+   <div style="overflow-x:auto"><table class="security-table"><thead><tr><th>Category</th><th>Review finding for this prototype</th><th>Severity</th><th>Validation status</th></tr></thead><tbody>
+    <tr><td>V1(a) RBAC</td><td>Recruiter and student views are client-side navigation only. UI visibility is not authorization; a backend must enforce roles.</td><td>High if backend trusts UI</td><td>Backend not present — pending</td></tr>
+    <tr><td>V1(b) Object-level authorization / IDOR</td><td>No protected record API exists in this HTML. Ownership checks cannot be verified until APIs are added.</td><td>High if API lacks ownership checks</td><td>Not applicable to static prototype</td></tr>
+    <tr><td>V3 Sensitive data exposure</td><td>Demo state (saved job IDs, application status and registered event IDs) is stored in browser localStorage. Do not store passwords, tokens, private student records or sensitive documents there.</td><td>Medium</td><td>Confirmed design limitation</td></tr>
+    <tr><td>V4 Predictable identifiers</td><td>Demo job IDs are simple array IDs. They are not access credentials; production APIs must not rely on identifier secrecy and must check ownership.</td><td>Low in demo / High if used as access control</td><td>Confirmed limitation</td></tr>
+    <tr><td>V5 SQL Injection</td><td>This frontend filters an in-memory JavaScript array; it does not construct SQL or connect to a database.</td><td>Not applicable here</td><td>No SQL layer present</td></tr>
+    <tr><td>Other — DOM injection</td><td>Recruiter drive form values were interpolated into an innerHTML template. User-controlled text could be interpreted as markup/script.</td><td>High</td><td>Confirmed and corrected below</td></tr>
+   </tbody></table></div>
+   <h3>A3. Human validation & prioritization</h3>
+   <p>Confirmed: recruiter-provided company, role, package, location and description values are now HTML-escaped before insertion into the result panel. The RBAC, IDOR and SQL items are not claimed as fixed; they require server-side implementation and testing.</p>
+   <button class="tiny" onclick="runSecurityTests()">Run frontend security checks</button> <span id="secTestStatus" class="status yellow">Tests not run yet</span>
+   <div id="secTestResults" style="margin-top:12px"></div>
+  </div>
+  <div class="section-title"><div><h2>Part B — Security Correction</h2><p>Human-reviewed corrections applied to the current frontend prototype.</p></div></div>
+  <div class="profile-card" style="margin-bottom:15px">
+   <h3 style="margin-top:0">B1–B3. Selected correction: DOM-based HTML injection</h3>
+   <p><b>Vulnerability:</b> recruiter form fields were inserted into an HTML string. If raw user input contains HTML, the browser may parse it as markup.</p>
+   <p><b>Correction applied:</b> added an <code>escapeHTML()</code> output-encoding function and apply it to every recruiter form value before building the confirmation panel. User input is rendered as text, not executable markup.</p>
+   <p><b>Second safeguard:</b> profile editing uses <code>textContent</code> for displayed profile fields rather than interpreting profile input as HTML. This avoids HTML execution for those fields.</p>
+   <p><b>Architecture note:</b> these are frontend output-handling corrections. They do not replace server-side validation, authorization, parameterized database queries, CSRF protection, or secure session management.</p>
+   <span class="status green">Frontend corrections applied</span>
+  </div>
+  <div class="section-title"><div><h2>Part C — Security Verification & Review</h2><p>Run checks, rerun automated tools and complete regression tests.</p></div></div>
+  <div class="profile-card" style="margin-bottom:15px">
+   <h3 style="margin-top:0">C1–C3. Verification & regression tests</h3>
+   <ul style="line-height:2;color:var(--muted);font-size:14px">
+    <li>Malicious-looking recruiter text is displayed literally after output encoding.</li>
+    <li>Normal recruiter drive publishing still works.</li>
+    <li>Job search, save, apply, events, messages and navigation should be retested after changes.</li>
+    <li>When a backend is connected, test own-record access, cross-user access denial, role restrictions and SQL-like search input.</li>
+   </ul>
+   <button class="tiny" onclick="runSecurityTests()">Run verification tests again</button>
+   <button class="secondary" onclick="showPage('home')">Run manual regression in app</button>
+  </div>
+  <div class="profile-card" style="margin-bottom:15px">
+   <h3 style="margin-top:0">C4. Privacy, licensing & accountability review</h3>
+   <div style="overflow-x:auto"><table class="security-table"><thead><tr><th>Review category</th><th>Activity / observation</th><th>Action required</th></tr></thead><tbody>
+    <tr><td>Data privacy — DPDPA 2023</td><td>Use dummy data in this prototype. Avoid placing personal/academic records, credentials or private documents in localStorage or unauthorized AI tools.</td><td>Before deployment: provide notice, define purpose, minimize collection, restrict access, set retention/deletion and handle data principal requests as applicable.</td></tr>
+    <tr><td>Software licensing</td><td>Review licences of all third-party libraries and reused code. This single-file prototype does not contain a dependency manifest.</td><td>Run <code>npx license-checker --summary</code> in the Node project and separately verify each licence, attribution and distribution terms.</td></tr>
+    <tr><td>Developer accountability</td><td>AI suggestions are recommendations only. Developer must inspect source, validate evidence, approve corrections and retain test results.</td><td>Record reviewer, date, commands, tool versions and actual outputs in the final submission.</td></tr>
+   </tbody></table></div>
+  </div>
+  <div class="profile-card">
+   <h3 style="margin-top:0">C5. Security Review Record (REV)</h3>
+   <p>Enter the results you actually observe. The current browser checks are not a substitute for Semgrep/npm audit or backend tests.</p>
+   <div class="field"><label>Reviewer</label><input id="revReviewer" placeholder="Student / reviewer name"></div>
+   <div class="field" style="margin-top:10px"><label>Date</label><input id="revDate" type="date"></div>
+   <div style="overflow-x:auto;margin-top:15px"><table class="security-table"><thead><tr><th>Vulnerability & code location</th><th>Severity</th><th>Correction</th><th>Verification result</th></tr></thead><tbody>
+    <tr><td>DOM injection — publishDrive() recruiter confirmation rendering</td><td>High</td><td>HTML output encoding using escapeHTML()</td><td><select id="revV1"><option>Pending test</option><option>PASS</option><option>FAIL</option></select></td></tr>
+    <tr><td>Unsafe HTML rendering of profile fields</td><td>Medium</td><td>Use textContent for profile display</td><td><select id="revV2"><option>Pending test</option><option>PASS</option><option>FAIL</option></select></td></tr>
+   </tbody></table></div>
+   <div class="field" style="margin-top:12px"><label>Remaining security concerns / evidence</label><textarea id="revConcerns" placeholder="Record actual Semgrep/npm audit results, backend authorization status and any remaining risks..."></textarea></div>
+   <div class="field" style="margin-top:10px"><label>Privacy, licensing and accountability observations</label><textarea id="revPrivacy" placeholder="Record DPDPA privacy review, dependency licence review and developer validation..."></textarea></div>
+   <div class="field" style="margin-top:10px"><label>Regression testing</label><select id="revRegression"><option>Not yet run</option><option>PASS</option><option>FAIL</option></select></div>
+   <div class="field" style="margin-top:10px"><label>Final review decision</label><select id="revDecision"><option>NEEDS CORRECTION</option><option>APPROVED</option></select></div>
+   <button class="primary" style="margin-top:14px" onclick="saveSecurityREV()">Save REV in this browser</button>
+   <button class="secondary" style="margin-top:14px" onclick="printSecurityREV()">Print / Save as PDF</button>
+   <p id="revSavedStatus" class="status yellow">REV not saved</p>
+  </div>
+  <div class="profile-card" style="margin-top:15px;background:#fff8e8;border-color:#f0dca9"><b>Important final review gate:</b><p style="font-size:14px;line-height:1.7">Do not mark TalentHub as fully security-approved until required security corrections are verified, backend authorization and data protections are implemented, automated scans are reviewed, regression tests pass, and no unacceptable risks remain. This prototype alone cannot establish production security.</p></div>
+ </div>
+</section>
+<section id="settings" class="page"><div class="container settings"><div class="section-title"><div><h2>Settings</h2><p>Manage your TalentHub preferences.</p></div><button class="primary" onclick="toast('Settings saved successfully')">Save changes</button></div><div class="setting-row">Job recommendations <input type="checkbox" checked></div><div class="setting-row">Application updates <input type="checkbox" checked></div><div class="setting-row">Recruiter messages <input type="checkbox" checked></div><div class="setting-row">Weekly career summary <input type="checkbox"></div><div class="setting-row">Dark interface <input type="checkbox" onchange="toggleDark(this)"></div></div></section>
+</main>
+
+<div class="modal" id="modal"><div class="modal-box"><button class="close" onclick="closeModal()">✕</button><div id="modalContent"></div></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const jobs=[
+{id:0,title:"ML Engineer",company:"Razorpay",location:"Bengaluru · Hybrid",salary:"₹12–16 LPA",type:"full",category:"ai",match:95,tags:["Python","Machine Learning","SQL"],desc:"Build intelligent systems, evaluate machine learning models and collaborate with product teams to ship data-driven experiences."},
+{id:1,title:"Product Intern",company:"Atlassian",location:"Remote · India",salary:"₹55K / month",type:"intern",category:"product",match:92,tags:["Product","Analytics","Research"],desc:"Work with product managers and engineers to turn user problems into useful product experiences."},
+{id:2,title:"Frontend Engineer",company:"Myntra",location:"Bengaluru",salary:"₹10–14 LPA",type:"full",category:"frontend",match:89,tags:["React","TypeScript","CSS"],desc:"Create fast, accessible interfaces for a high-scale consumer commerce platform."},
+{id:3,title:"Data Analyst",company:"Freshworks",location:"Chennai · Hybrid",salary:"₹8–11 LPA",type:"full",category:"data",match:84,tags:["SQL","Python","Power BI"],desc:"Turn business data into dashboards, insights and recommendations for product teams."},
+{id:4,title:"AI Research Intern",company:"Zoho",location:"Chennai",salary:"₹35K / month",type:"intern",category:"ai",match:87,tags:["Python","NLP","Research"],desc:"Experiment with machine learning methods and help prototype intelligent product capabilities."},
+{id:5,title:"Software Engineer",company:"Google",location:"Hyderabad · Hybrid",salary:"₹18–24 LPA",type:"full",category:"frontend",match:80,tags:["DSA","Java","Cloud"],desc:"Build reliable software products with experienced engineering teams."}
+];
+const companies=[
+{name:"Razorpay",initial:"R",domain:"Fintech",roles:18,desc:"A technology-led payments company building modern financial infrastructure."},
+{name:"Atlassian",initial:"A",domain:"Software",roles:11,desc:"A global software company creating collaboration and productivity products."},
+{name:"Myntra",initial:"M",domain:"Commerce",roles:14,desc:"A fashion commerce platform combining technology, data and customer experience."},
+{name:"Freshworks",initial:"F",domain:"SaaS",roles:9,desc:"A customer and employee experience software company."},
+{name:"Zoho",initial:"Z",domain:"Technology",roles:16,desc:"A broad software ecosystem serving businesses around the world."},
+{name:"Google",initial:"G",domain:"Technology",roles:7,desc:"A technology company working across search, cloud, AI and digital products."}
+];
+let activeFilter="all",savedIds=[0,2,4],currentJob=null,notifications=3;
+
+function persistState(){
+ try{
+  localStorage.setItem("talenthub_saved",JSON.stringify(savedIds));
+  localStorage.setItem("talenthub_applications",JSON.stringify(applications));
+  localStorage.setItem("talenthub_events",JSON.stringify(registeredEvents));
+ }catch(e){}
+}
+function restoreState(){
+ try{
+  const s=JSON.parse(localStorage.getItem("talenthub_saved")); if(Array.isArray(s)) savedIds=s;
+  const a=JSON.parse(localStorage.getItem("talenthub_applications")); if(Array.isArray(a)) applications=a;
+  const ev=JSON.parse(localStorage.getItem("talenthub_events")); if(Array.isArray(ev)) registeredEvents=ev;
+ }catch(e){}
+}
+function searchFromHome(){
+ const q=(document.getElementById("homeSearch")?.value||"").trim();
+ if(!q){toast("Type a job, skill or company to search");document.getElementById("homeSearch")?.focus();return;}
+ const input=document.getElementById("jobSearch");
+ if(input) input.value=q;
+ activeFilter="all";
+ document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x.textContent.trim()==="All"));
+ showPage("jobs");
+ renderJobs();
+ toast("Showing results for: "+q);
+}
+function openReply(name){
+ document.getElementById("modalContent").innerHTML=`<h2 style="font-size:19px">Reply to ${name}</h2><p style="font-size:11px;color:var(--muted)">Write your message below.</p><div class="field" style="margin-top:12px"><label>Message</label><textarea id="replyText" placeholder="Type your message..."></textarea></div><button class="primary" style="margin-top:14px" onclick="sendReply('${name.replace(/'/g,"\\'")}')">Send message</button>`;
+ document.getElementById("modal").classList.add("open");
+ setTimeout(()=>document.getElementById("replyText")?.focus(),50);
+}
+function sendReply(name){
+ const text=document.getElementById("replyText")?.value.trim();
+ if(!text){toast("Please type a message first");return;}
+ closeModal();toast("Message sent to "+name+" ✓");
+}
+function openNewMessage(){
+ document.getElementById("modalContent").innerHTML=`<h2 style="font-size:19px">New message</h2><div class="form"><div class="field"><label>Recipient</label><input id="newRecipient" placeholder="Recruiter or company"></div><div class="field" style="margin-top:10px"><label>Message</label><textarea id="newMessage" placeholder="Write your message..."></textarea></div><button class="primary" style="margin-top:14px" onclick="sendNewMessage()">Send message</button></div>`;
+ document.getElementById("modal").classList.add("open");
+}
+function sendNewMessage(){
+ const r=document.getElementById("newRecipient")?.value.trim(),m=document.getElementById("newMessage")?.value.trim();
+ if(!r||!m){toast("Please enter a recipient and message");return;}
+ closeModal();toast("Message sent to "+r+" ✓");
+}
+function startPractice(){
+ const questions=["Explain the difference between supervised and unsupervised learning.","What is REST API and why is it useful?","How does OpenMP parallelize a loop?","What is the purpose of a database index?"];
+ const i=Math.floor(Math.random()*questions.length);
+ document.getElementById("modalContent").innerHTML=`<h2 style="font-size:19px">Interview Practice</h2><p style="font-size:11px;color:var(--muted)">Practice question</p><div class="application" style="margin-top:12px"><h3 style="font-size:15px">${questions[i]}</h3><textarea id="practiceAnswer" style="margin-top:10px;width:100%;min-height:100px;border:1px solid var(--line);border-radius:9px;padding:10px" placeholder="Type your answer..."></textarea></div><button class="primary" style="margin-top:14px" onclick="toast('Answer saved — great practice!');closeModal()">Submit answer</button>`;
+ document.getElementById("modal").classList.add("open");
+}
+function viewCompanyRoles(){
+ const name=document.getElementById("companyTitle")?.textContent||"";
+ const input=document.getElementById("jobSearch"); if(input) input.value=name;
+ activeFilter="all";document.querySelectorAll(".filter").forEach(x=>x.classList.toggle("active",x.textContent.trim()==="All"));
+ showPage("jobs");renderJobs();toast("Showing open roles at "+name);
+}
+function openCandidateProfile(name,role,match,status){
+ document.getElementById("modalContent").innerHTML=`<h2 style="font-size:19px">${name}</h2><p style="font-size:11px;color:var(--muted)">${role} · ${match} · ${status}</p><div class="application" style="margin-top:14px"><h4>Candidate profile</h4><p style="font-size:11px;color:var(--muted);line-height:1.7">Skills: Python · Machine Learning · React · SQL<br>Profile strength: 92%<br>Resume score: 91/100</p></div><button class="primary" style="margin-top:14px" onclick="closeModal()">Close</button>`;
+ document.getElementById("modal").classList.add("open");
+}
+function openInterviewDetails(name,role,time,round){
+ document.getElementById("modalContent").innerHTML=`<h2 style="font-size:19px">Interview details</h2><div class="application" style="margin-top:12px"><h4>${name}</h4><p style="font-size:11px;color:var(--muted)">${role}<br>${time}<br>${round} round</p></div><button class="primary" style="margin-top:14px" onclick="closeModal()">Close</button>`;
+ document.getElementById("modal").classList.add("open");
+}
+function scheduleInterview(){
+ document.getElementById("modalContent").innerHTML=`<h2 style="font-size:19px">Schedule interview</h2><div class="form"><div class="field"><label>Candidate</label><input id="scheduleCandidate" placeholder="Candidate name"></div><div class="field" style="margin-top:10px"><label>Date & time</label><input id="scheduleTime" type="datetime-local"></div><button class="primary" style="margin-top:14px" onclick="confirmInterview()">Create interview</button></div>`;
+ document.getElementById("modal").classList.add("open");
+}
+function confirmInterview(){
+ const c=document.getElementById("scheduleCandidate")?.value.trim(),t=document.getElementById("scheduleTime")?.value;
+ if(!c||!t){toast("Please enter candidate and date/time");return;}
+ closeModal();toast("Interview scheduled for "+c+" ✓");
+}
+function saveProfileDetails(){
+ const name=document.getElementById("editName")?.value.trim(),degree=document.getElementById("editDegree")?.value.trim(),about=document.getElementById("editAbout")?.value.trim();
+ if(!name||!degree||!about){toast("Please fill all profile fields");return;}
+ document.getElementById("profileName").textContent=name;
+ document.getElementById("profileDegree").textContent=degree;
+ document.getElementById("profileAbout").textContent=about;
+ closeModal();toast("Profile updated successfully ✓");
+}
+
+function showPage(id, updateHash=true){
+ const target=document.getElementById(id);
+ if(!target){
+   toast("Page not found: "+id);
+   return;
+ }
+ document.querySelectorAll(".page").forEach(function(p){
+   p.classList.remove("active");
+ });
+ target.classList.add("active");
+ document.querySelectorAll(".tab").forEach(function(t){
+   t.classList.toggle("active", t.getAttribute("data-page")===id);
+ });
+ closeMenu();
+ if(updateHash && location.hash !== "#"+id){
+   history.pushState({page:id},"","#"+id);
+ }
+ window.scrollTo({top:0,behavior:"smooth"});
+ if(id==="jobs")renderJobs();
+ if(id==="saved")renderSaved();
+ if(id==="applications")renderApplications();
+ if(id==="recruiter"){const rp=document.getElementById("recruiterPanel");if(rp)rp.innerHTML="";}
+}
+document.querySelectorAll(".tab").forEach(t=>{
+ t.addEventListener("click",function(e){
+   e.preventDefault();
+   const page=this.getAttribute("data-page");
+   showPage(page);
+ });
+});
+
+function toggleMenu(){document.getElementById("profileMenu").classList.toggle("open")}
+function closeMenu(){document.getElementById("profileMenu").classList.remove("open")}
+document.addEventListener("click",e=>{if(!e.target.closest(".profile-menu"))closeMenu()});
+
+function jobHTML(j){
+ return `<article class="job">
+ <div class="job-top"><div><h3>${j.title}</h3><p>${j.company} · ${j.location}</p></div><span class="salary">${j.salary}</span></div>
+ <span class="pill">${j.match}% match</span>${j.tags.map(t=>`<span class="pill coral">${t}</span>`).join("")}
+ <div class="job-actions"><button class="tiny" onclick="openJob(${j.id})">View details</button><button class="tiny alt" onclick="toggleSave(${j.id})">${savedIds.includes(j.id)?"♥ Saved":"♡ Save"}</button></div>
+ </article>`;
+}
+function renderHome(){document.getElementById("homeJobs").innerHTML=jobs.slice(0,3).map(jobHTML).join("")}
+function renderJobs(){
+ const q=(document.getElementById("jobSearch")?.value||"").toLowerCase();
+ const type=document.getElementById("jobType")?.value||"all";
+ let arr=jobs.filter(j=>(activeFilter==="all"||j.category===activeFilter)&&(type==="all"||j.type===type)&&(`${j.title} ${j.company} ${j.tags.join(" ")}`.toLowerCase().includes(q)));
+ if(document.getElementById("jobSort")?.value==="salary")arr=[...arr].sort((a,b)=>b.match-a.match);
+ document.getElementById("jobsList").innerHTML=arr.length?arr.map(jobHTML).join(""):`<div class="empty">No matching opportunities. Try a different search.</div>`;
+}
+function setFilter(btn,value){document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));btn.classList.add("active");activeFilter=value;renderJobs()}
+function toggleSave(id){
+ if(savedIds.includes(id))savedIds=savedIds.filter(x=>x!==id);else savedIds.push(id);
+ persistState();
+ renderJobs();renderSaved();renderHome();toast(savedIds.includes(id)?"Saved to your shortlist":"Removed from saved jobs");
+}
+function renderSaved(){
+ const box=document.getElementById("savedList"),arr=jobs.filter(j=>savedIds.includes(j.id));
+ box.innerHTML=arr.length?arr.map(jobHTML).join(""):`<div class="empty">No saved jobs yet.<br><button class="tiny" style="margin-top:10px" onclick="showPage('jobs')">Explore jobs</button></div>`;
+}
+function openJob(id){
+ currentJob=jobs.find(j=>j.id===id);if(!currentJob)return;
+ document.getElementById("detailTitle").textContent=currentJob.title;
+ document.getElementById("detailMeta").textContent=`${currentJob.company} · ${currentJob.location} · ${currentJob.salary}`;
+ document.getElementById("detailDesc").textContent=currentJob.desc;
+ document.getElementById("detailTags").innerHTML=currentJob.tags.map(x=>`<span class="pill">${x}</span>`).join("");
+ showPage("jobdetail");
+}
+function applyCurrent(){
+ if(!currentJob)return;
+ let existing=document.querySelector(`[data-app-id="${currentJob.id}"]`);
+ if(!existing){applications.push({id:currentJob.id,status:"Applied"});persistState()}
+ closeModal();toast("Application submitted successfully");showPage("applications");renderApplications();
+}
+let applications=[{id:0,status:"Technical Round"},{id:1,status:"Screening"},{id:3,status:"Applied"},{id:4,status:"Selected"}];
+function renderApplications(){
+ const applied=document.getElementById("appliedCol"),progress=document.getElementById("progressCol"),outcome=document.getElementById("outcomeCol");
+ applied.innerHTML=progress.innerHTML=outcome.innerHTML="";
+ applications.forEach(a=>{
+  const j=jobs.find(x=>x.id===a.id);if(!j)return;
+  const el=`<div class="application" data-app-id="${j.id}"><h4>${j.title}</h4><small>${j.company} · ${j.location}</small><br><span class="status ${a.status==="Selected"?"green":a.status==="Applied"?"yellow":""}">${a.status}</span><br><button class="tiny alt" style="margin-top:7px" onclick="openJob(${j.id})">View role</button></div>`;
+  if(a.status==="Applied")applied.innerHTML+=el;else if(a.status==="Selected")outcome.innerHTML+=el;else progress.innerHTML+=el;
+ });
+}
+function renderInternships(){document.getElementById("internList").innerHTML=jobs.filter(j=>j.type==="intern").map(jobHTML).join("")}
+function renderCompanies(){document.getElementById("companyList").innerHTML=companies.map((c,i)=>`<div class="company"><div class="company-logo">${c.initial}</div><h3>${c.name}</h3><p>${c.domain} · ${c.roles} open roles</p><button class="tiny" onclick="openCompany(${i})">Explore company</button></div>`).join("")}
+function openCompany(i){
+ const c=companies[i];document.getElementById("companyTitle").textContent=c.name;document.getElementById("companyMeta").textContent=`${c.domain} · ${c.roles} student opportunities`;
+ document.getElementById("companyDesc").textContent=c.desc;
+ document.getElementById("companyJobs").innerHTML=jobs.filter(j=>j.company===c.name).map(jobHTML).join("")||`<div class="empty">No role cards currently listed.</div>`;
+ showPage("companydetail");
+}
+const eventsData=[
+ ["AI Career Sprint","12 Oct · 4:00 PM","Mock interviews + AI resume review"],
+ ["Women in Tech Meetup","16 Oct · 2:00 PM","Industry panel and networking"],
+ ["Campus Hiring Bootcamp","20 Oct · 10:00 AM","A complete placement preparation workshop"],
+ ["Portfolio Review Day","24 Oct · 3:00 PM","Get feedback from industry mentors"]
+];
+let registeredEvents=[];
+
+function renderEvents(){
+ const box=document.getElementById("eventList");
+ if(!box)return;
+ box.innerHTML=eventsData.map((x,i)=>{
+   const registered=registeredEvents.includes(i);
+   return `<div class="event">
+     <h3>${x[0]}</h3>
+     <p><b>${x[1]}</b></p>
+     <p>${x[2]}</p>
+     <span class="pill">${registered?"✓ Registered":"Campus event"}</span><br>
+     <button type="button" class="tiny ${registered?"alt":""}" style="margin-top:10px"
+       data-event-index="${i}" ${registered?"disabled":""}>
+       ${registered?"Registered ✓":"Register"}
+     </button>
+   </div>`;
+ }).join("");
+
+ box.querySelectorAll("[data-event-index]").forEach(btn=>{
+   btn.addEventListener("click",function(){
+     registerEvent(Number(this.dataset.eventIndex));
+   });
+ });
+}
+
+function registerEvent(i){
+ if(registeredEvents.includes(i)){
+   toast("You are already registered for this event.");
+   return;
+ }
+ registeredEvents.push(i);
+ persistState();
+ renderEvents();
+ toast("Registered for "+eventsData[i][0]+" ✓");
+}
+function renderMessages(){
+ const msgs=[["RT","Razorpay Campus Team","Your application has moved to the technical round.","Today"],["TH","TalentHub Career Team","Your profile was viewed by 4 recruiters this week.","Yesterday"],["AT","Atlassian Recruiting","Thanks for applying. Your profile is under review.","2 days ago"]];
+ document.getElementById("messageList").innerHTML=msgs.map(x=>`<div class="message"><div class="msg-avatar">${x[0]}</div><div style="flex:1"><b>${x[1]}</b><span class="time">${x[3]}</span><p>${x[2]}</p><button class="tiny alt" onclick="openReply('${x[1]}')">Reply</button></div></div>`).join("");
+}
+function renderNotifications(){
+ const n=[
+   ["Razorpay moved your application forward","Your ML Engineer application is now in the Technical Round.","applications"],
+   ["New opportunity match","Product Intern at Atlassian is an 82% profile match.","jobdetail"],
+   ["Profile views increased","Four recruiters viewed your profile this week.","profile"]
+ ];
+ const box=document.getElementById("notificationList");
+ box.innerHTML=n.map((x,i)=>{
+   const action=x[2]==="jobdetail" ? "openJob(1)" : "showPage('"+x[2]+"')";
+   return `<div class="notice">
+     <b>${x[0]}</b><p>${x[1]}</p>
+     <button class="tiny" onclick="${action}">Open</button>
+   </div>`;
+ }).join("");
+}
+function markRead(){notifications=0;document.getElementById("notifCount").textContent="0";toast("All notifications marked as read")}
+function showMyEvents(){
+ const content=document.getElementById("modalContent");
+ if(registeredEvents.length===0){
+   content.innerHTML=`<h2 style="font-size:19px">My registered events</h2>
+   <p style="font-size:10px;color:var(--muted);line-height:1.8">You haven't registered for any events yet. Choose an event and click Register.</p>
+   <button class="primary" onclick="closeModal()">Close</button>`;
+ }else{
+   content.innerHTML=`<h2 style="font-size:19px">My registered events</h2>
+   ${registeredEvents.map(i=>`<div class="application" style="margin-top:9px"><h4>${eventsData[i][0]}</h4><small>${eventsData[i][1]} · ${eventsData[i][2]}</small></div>`).join("")}
+   <button class="primary" style="margin-top:14px" onclick="closeModal()">Done</button>`;
+ }
+ document.getElementById("modal").classList.add("open");
+}
+function openEditProfile(){
+ document.getElementById("modalContent").innerHTML=`<h2 style="font-size:19px">Edit profile</h2><div class="form"><div class="form-grid"><div class="field"><label>Full name</label><input id="editName" value="Shreya Ullatti"></div><div class="field"><label>Degree</label><input id="editDegree" value="B.Tech · Computer Science & AI"></div><div class="field full"><label>About</label><textarea id="editAbout">AI-focused computer science student interested in machine learning, intelligent applications and full-stack development.</textarea></div></div><button class="primary" style="margin-top:15px" onclick="saveProfileDetails()">Save profile</button></div>`;
+ document.getElementById("modal").classList.add("open");
+}
+function openResume(){
+ document.getElementById("modalContent").innerHTML=`<h2 style="font-size:19px">Shreya_Ullatti_Resume.pdf</h2><p style="font-size:10px;color:var(--muted)">Resume preview · Score 92/100</p><div style="border:1px solid var(--line);padding:25px;border-radius:10px;margin-top:15px"><h2 style="font-size:18px">Shreya Ullatti</h2><p style="font-size:9px">Computer Science & AI · Python · ML · FastAPI · React · SQL</p><hr><h3 style="font-size:10px">Projects</h3><p style="font-size:9px">CareConnect-X — AI-native healthcare ecosystem</p><h3 style="font-size:10px">Skills</h3><p style="font-size:9px">Machine Learning · Full Stack · Data Structures</p></div><button class="primary" style="margin-top:15px" onclick="closeModal()">Close preview</button>`;
+ document.getElementById("modal").classList.add("open");
+}
+function closeModal(){document.getElementById("modal").classList.remove("open")}
+document.getElementById("modal")?.addEventListener("click",e=>{if(e.target.id==="modal")closeModal()});
+function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2300)}
+function toggleDark(cb){document.body.style.filter=cb.checked?"invert(.92) hue-rotate(180deg)":"none";toast(cb.checked?"Dark preview enabled":"Light mode enabled")}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeModal();closeMenu()}});
+
+function showRecruiterPanel(type){
+  const panel=document.getElementById("recruiterPanel");
+  if(!panel)return;
+
+  if(type==="roles"){
+    const roles=[
+      ["ML Engineer","Razorpay","18 applicants","₹12–16 LPA"],
+      ["Frontend Engineer","Myntra","27 applicants","₹10–14 LPA"],
+      ["Product Intern","Atlassian","42 applicants","₹55K / month"],
+      ["Data Analyst","Freshworks","31 applicants","₹8–11 LPA"]
+    ];
+    panel.innerHTML=`<div class="profile-card">
+      <div class="section-title"><div><h2>Active Roles</h2><p>Currently open campus opportunities.</p></div>
+      <button type="button" class="secondary" onclick="document.getElementById('recruiterPanel').innerHTML=''">Close</button></div>
+      <div class="job-grid">${roles.map(r=>`
+        <div class="job">
+          <div class="job-top"><div><h3>${r[0]}</h3><p>${r[1]}</p></div><span class="salary">${r[3]}</span></div>
+          <p>${r[2]} · Applications open</p>
+          <button type="button" class="tiny" onclick="showRecruiterPanel('candidates')">Manage applicants</button>
+        </div>`).join("")}</div>
+    </div>`;
+  }
+
+  if(type==="candidates"){
+    const candidates=[
+      ["Shreya Ullatti","AI / ML","95% match","Technical round"],
+      ["Aarav Mehta","Full Stack","91% match","Screening"],
+      ["Ananya Rao","Data Science","88% match","Interview"],
+      ["Rohan Patil","Frontend","86% match","Screening"],
+      ["Meera Shah","Product","84% match","Applied"]
+    ];
+    panel.innerHTML=`<div class="profile-card">
+      <div class="section-title"><div><h2>Candidate Pipeline</h2><p>Shortlist and manage applicants.</p></div>
+      <button type="button" class="secondary" onclick="document.getElementById('recruiterPanel').innerHTML=''">Close</button></div>
+      ${candidates.map((c,i)=>`
+        <div class="application" style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+          <div><h4>${c[0]}</h4><small>${c[1]} · ${c[2]} · ${c[3]}</small></div>
+          <div style="display:flex;gap:5px">
+            <button type="button" class="tiny" onclick="candidateAction('${c[0]}','shortlisted')">Shortlist</button>
+            <button type="button" class="tiny alt" onclick="candidateAction('${c[0]}','profile')">Profile</button>
+          </div>
+        </div>`).join("")}
+    </div>`;
+  }
+
+  if(type==="interviews"){
+    const interviews=[
+      ["Shreya Ullatti","ML Engineer","Friday · 10:00 AM","Technical"],
+      ["Aarav Mehta","Frontend Engineer","Friday · 11:30 AM","Technical"],
+      ["Ananya Rao","Data Analyst","Saturday · 2:00 PM","Manager"],
+      ["Meera Shah","Product Intern","Monday · 3:30 PM","HR"]
+    ];
+    panel.innerHTML=`<div class="profile-card">
+      <div class="section-title"><div><h2>Interview Calendar</h2><p>Upcoming recruiter interviews.</p></div>
+      <button type="button" class="secondary" onclick="document.getElementById('recruiterPanel').innerHTML=''">Close</button></div>
+      ${interviews.map(x=>`
+        <div class="application" style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+          <div><h4>${x[0]}</h4><small>${x[1]} · ${x[2]}</small></div>
+          <span class="status">${x[3]} round</span>
+          <button type="button" class="tiny" onclick="openInterviewDetails('${x[0]}','${x[1]}','${x[2]}','${x[3]}')">Open</button>
+        </div>`).join("")}
+      <button type="button" class="primary" style="margin-top:12px" onclick="scheduleInterview()">+ Schedule interview</button>
+    </div>`;
+  }
+}
+
+function candidateAction(name,action){
+  if(action==="shortlisted") toast(name+" has been shortlisted ✓");
+  else openCandidateProfile(name,"AI / ML","95% match","Technical round");
+}
+
+function escapeHTML(value){
+ return String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+}
+function publishDrive(){
+ const company=document.getElementById("driveCompany").value.trim();
+ const role=document.getElementById("driveRole").value.trim();
+ const pkg=document.getElementById("drivePackage").value.trim() || "Package not specified";
+ const location=document.getElementById("driveLocation").value.trim() || "Location not specified";
+ const desc=document.getElementById("driveDesc").value.trim() || "Campus hiring opportunity";
+ if(!company || !role){
+   toast("Please enter both Company and Role");
+   return;
+ }
+ const panel=document.getElementById("recruiterPanel");
+ panel.innerHTML=`<div class="profile-card">
+   <div class="section-title"><div><h2>Drive Published ✓</h2><p>Your new campus opportunity is now visible in the recruiter workspace.</p></div></div>
+   <div class="job">
+     <div class="job-top"><div><h3>${escapeHTML(role)}</h3><p>${escapeHTML(company)} · ${escapeHTML(location)}</p></div><span class="salary">${escapeHTML(pkg)}</span></div>
+     <p>${escapeHTML(desc)}</p><span class="status green">Published</span>
+   </div>
+   <button type="button" class="tiny" style="margin-top:10px" onclick="document.getElementById('recruiterPanel').innerHTML=''">Close</button>
+ </div>`;
+ document.getElementById("driveCompany").value="";
+ document.getElementById("driveRole").value="";
+ document.getElementById("drivePackage").value="";
+ document.getElementById("driveLocation").value="";
+ document.getElementById("driveDesc").value="";
+ toast(company+" · "+role+" published ✓");
+}
+function securityChecklist(which){
+ const el=document.getElementById("secAutomatedStatus");
+ if(el){el.textContent="Reviewed — command execution still required in repository";el.className="status yellow";}
+ toast("Reminder: run Semgrep and npm audit in the project repository");
+}
+function runSecurityTests(){
+ const payload='<img src=x onerror=alert(1)>';
+ const escaped=escapeHTML(payload);
+ const pass=escaped==='&lt;img src=x onerror=alert(1)&gt;';
+ const results=document.getElementById("secTestResults");
+ const status=document.getElementById("secTestStatus");
+ if(results) results.innerHTML=`<div class="notice"><b>${pass?'PASS':'FAIL'} — HTML output encoding</b><p>Test payload: <code>&lt;img src=x onerror=alert(1)&gt;</code><br>Encoded output: <code>${escaped}</code><br>The payload remains text and is not interpreted as an HTML element.</p></div><div class="notice"><b>MANUAL TEST REQUIRED — application regression</b><p>Verify job search, save, apply, events, messages, recruiter drive publishing and profile editing manually.</p></div><div class="notice"><b>BACKEND TEST REQUIRED — RBAC / IDOR / SQL injection</b><p>No backend/database is included in this HTML prototype, so these controls cannot be verified here.</p></div>`;
+ if(status){status.textContent=pass?"Frontend encoding check: PASS":"Frontend encoding check: FAIL";status.className=pass?"status green":"status red";}
+ toast(pass?"Frontend security check passed":"Security check failed");
+ return pass;
+}
+function saveSecurityREV(){
+ const ids=["revReviewer","revDate","revV1","revV2","revConcerns","revPrivacy","revRegression","revDecision"];
+ const data={};ids.forEach(id=>data[id]=document.getElementById(id)?.value||"");
+ try{localStorage.setItem("talenthub_security_rev",JSON.stringify(data));}catch(e){toast("Could not save REV in this browser");return;}
+ const el=document.getElementById("revSavedStatus");if(el){el.textContent="REV saved locally in this browser";el.className="status green";}
+ toast("Security REV saved locally");
+}
+function printSecurityREV(){showPage("security");window.print();}
+function restoreSecurityREV(){
+ try{const data=JSON.parse(localStorage.getItem("talenthub_security_rev")||"{}");Object.entries(data).forEach(([id,value])=>{const el=document.getElementById(id);if(el)el.value=value;});}catch(e){}
+}
+function syncFromHash(){
+ const id=location.hash.replace("#","") || "home";
+ showPage(document.getElementById(id)?id:"home",false);
+}
+window.addEventListener("popstate",syncFromHash);
+window.addEventListener("hashchange",syncFromHash);
+
+// Restore demo state, then render every screen on load.
+restoreState();
+renderHome();renderJobs();renderInternships();renderCompanies();renderEvents();renderMessages();renderNotifications();renderSaved();renderApplications();
+restoreSecurityREV();
+syncFromHash();
+</script>
+</body>
+</html>
